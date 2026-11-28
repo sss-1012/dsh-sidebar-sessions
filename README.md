@@ -48,7 +48,7 @@ Web（`http://127.0.0.1:3080`）：
 # npm
 dsh plugin --profile web add dsh-sidebar-sessions
 # GitHub Release 的 tarball
-dsh plugin --profile web add https://github.com/sss-1012/dsh-sidebar-sessions/releases/download/v0.2.0/dsh-sidebar-sessions-0.2.0.tgz
+dsh plugin --profile web add https://github.com/sss-1012/dsh-sidebar-sessions/releases/download/v0.2.1/dsh-sidebar-sessions-0.2.1.tgz
 # 本地开发（符号链接，改代码即时生效）
 dsh plugin --profile web add link:E:\Work\tools\dsh-sidebar-sessions
 ```
@@ -82,6 +82,12 @@ node test/host-api.test.mjs   # 路由 + 工具（真起一个临时 HTTP 服务
 - **迁移**：v0.1.x 的分组存在浏览器 `localStorage`（key `dsh-session-groups.v1`）。v0.2.0 第一次连上宿主时会自动把它导入一次（`imported: true` 后不再导入），旧 key 原样保留不动。
 - **安全**：插件路由不依赖宿主 cookie，自己把关——请求的 `Host` 必须是本机（防 DNS rebinding），写操作（POST）必须带插件标记头 `x-dsg-request: 1`（跨源页面加不上自定义头），并拒绝非本机 `Origin`。
 - 宿主拥有会话、置顶、归档、工作区与宿主顺序的最终状态；插件只做展示与写入调用。
+## 更新日志
+
+- **0.2.1** — 修下滑失效：会话列表原来把整个区域当滚动容器，且没有高度上限，区域会被内容撑得比侧栏视口还高，
+  滚轮在视口用尽后就不再往下走。现在按 `sidebar.workspaces` 的约定做：区域用 `100cqh` 封顶，列表自己带一个滚动区，
+  并通过插槽的 `useSectionScroller` 绑给侧栏壳（导航先滚走，手势再续进列表）；侧栏视口还能往下滚时列表不抢手势。
+- **0.2.0** — 分组状态移到宿主侧 JSON；自动归组 + 许可条。更早的版本见 git 历史。
 
 ## License
 
